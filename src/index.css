@@ -1,0 +1,191 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f8f9fc;
+  color: #1a1a2e;
+}
+
+/* Auth pages */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+}
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.auth-card h1 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.auth-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.auth-card button[type="submit"] {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.auth-card button[type="submit"]:hover { background: #4f46e5; }
+.auth-card button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.switch-link { margin-top: 20px; text-align: center; font-size: 13px; color: #6b7280; }
+.switch-link a { color: #6366f1; font-weight: 600; text-decoration: none; }
+
+.error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* Navbar */
+.navbar {
+  background: white;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-brand { font-weight: 700; font-size: 16px; color: #4338ca; }
+.navbar-right { display: flex; align-items: center; gap: 16px; }
+.navbar-user { font-size: 13px; color: #6b7280; }
+.logout-btn {
+  background: none;
+  border: 1px solid #d1d5db;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Page layout */
+.page-container { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.page-header h1 { font-size: 22px; }
+
+.primary-btn {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+.primary-btn:hover { background: #4f46e5; }
+
+.secondary-btn {
+  background: white;
+  border: 1px solid #d1d5db;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Complaint form */
+.complaint-form {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border: 1px solid #e5e7eb;
+}
+.complaint-form label { display: block; font-size: 13px; font-weight: 600; margin-top: 12px; margin-bottom: 6px; }
+.complaint-form select, .complaint-form input, .complaint-form textarea {
+  width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
+}
+
+/* Complaint list */
+.complaint-list { display: flex; flex-direction: column; gap: 12px; }
+.complaint-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.complaint-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.category-tag { font-size: 11px; font-weight: 700; color: #6366f1; text-transform: uppercase; letter-spacing: 0.5px; }
+.complaint-desc { font-size: 14px; margin-bottom: 8px; }
+.complaint-meta { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+.complaint-remarks { font-size: 12px; color: #4338ca; background: #eef2ff; padding: 6px 10px; border-radius: 6px; margin: 8px 0; }
+.complaint-date { font-size: 11px; color: #9ca3af; }
+.empty-state { color: #9ca3af; font-size: 14px; padding: 40px 0; text-align: center; }
+
+.remarks-input {
+  width: 100%; margin-top: 10px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; resize: vertical;
+}
+.action-row { display: flex; gap: 8px; margin-top: 10px; }
+
+/* Filters */
+.filter-row { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-chip {
+  background: white; border: 1px solid #d1d5db; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600;
+}
+.filter-chip.active { background: #6366f1; color: white; border-color: #6366f1; }
+
+/* Admin stats */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+.stat-card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
+.stat-number { font-size: 28px; font-weight: 700; color: #4338ca; }
+.stat-label { font-size: 12px; color: #6b7280; margin-top: 4px; }
+
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+.chart-box { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+.chart-box h3 { font-size: 14px; margin-bottom: 12px; }
+
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .charts-row { grid-template-columns: 1fr; }
+}
