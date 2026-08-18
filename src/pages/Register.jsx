@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { authApi, hostelApi } from "../api/endpoints";
 import { useAuth } from "../context/AuthContext";
 import WakeBanner from "../components/WakeBanner";
+import kiitLogo from "../assets/KIIT-logo-HD.png";
 
 const WAKE_THRESHOLD_MS = 2500;
 
@@ -54,6 +55,9 @@ export default function Register() {
   return (
     <div className="auth-page">
       <div className="auth-card">
+        <div className="auth-logo-wrap">
+          <img src={kiitLogo} alt="KIIT logo" />
+        </div>
         <h1>Create Account</h1>
         <p className="subtitle">Join the KIIT grievance system</p>
         {error && <div className="error-banner">{error}</div>}

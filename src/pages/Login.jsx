@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { authApi } from "../api/endpoints";
 import { useAuth } from "../context/AuthContext";
 import WakeBanner from "../components/WakeBanner";
+import kiitLogo from "../assets/KIIT-logo-HD.png";
 
 const WAKE_THRESHOLD_MS = 2500;
 
@@ -40,8 +41,11 @@ export default function Login() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1>KIIT Grievance Portal</h1>
-        <p className="subtitle">Sign in to report or manage hostel issues</p>
+        <div className="auth-logo-wrap">
+          <img src={kiitLogo} alt="KIIT logo" />
+        </div>
+        <h1>KIIT Modo - A Grievance Portal for all KIIT Students</h1>
+        <p className="subtitle">Sign in to report campus related issues</p>
         {error && <div className="error-banner">{error}</div>}
         <form onSubmit={handleSubmit}>
           <label>Email</label>
