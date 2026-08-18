@@ -44,8 +44,8 @@ export default function Login() {
         <div className="auth-logo-wrap">
           <img src={kiitLogo} alt="KIIT logo" />
         </div>
-        <h1>KIIT MODO - A Grievance Portal for all KIIT Students</h1>
-        <p className="subtitle">Sign in to report Hostel or Campus related issues</p>
+        <h1>KIIT Hostel Grievance Portal</h1>
+        <p className="subtitle">Sign in to report Hostel related issues</p>
         {error && <div className="error-banner">{error}</div>}
         <form onSubmit={handleSubmit}>
           <label>Email</label>
