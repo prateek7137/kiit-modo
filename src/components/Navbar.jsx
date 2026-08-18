@@ -12,7 +12,7 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <div className="navbar-brand">KIIT Grievance Portal</div>
+      <div className="navbar-brand">KIIT MODO - Grievance Portal</div>
       <div className="navbar-right">
         <span className="navbar-user">{user?.name} · {user?.role}</span>
         <button className="logout-btn" onClick={handleLogout}>Logout</button>
