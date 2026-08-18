@@ -1,12 +1,17 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authApi } from "../api/endpoints";
 import { useAuth } from "../context/AuthContext";
+import WakeBanner from "../components/WakeBanner";
+
+const WAKE_THRESHOLD_MS = 2500;
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [waking, setWaking] = useState(false);
+  const wakeTimer = useRef(null);
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -14,6 +19,8 @@ export default function Login() {
     e.preventDefault();
     setError("");
     setLoading(true);
+    setWaking(false);
+    wakeTimer.current = setTimeout(() => setWaking(true), WAKE_THRESHOLD_MS);
     try {
       const res = await authApi.login(form);
       login(res.data);
@@ -24,6 +31,8 @@ export default function Login() {
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Check your credentials.");
     } finally {
+      clearTimeout(wakeTimer.current);
+      setWaking(false);
       setLoading(false);
     }
   };
@@ -52,9 +61,11 @@ export default function Login() {
             placeholder="••••••••"
           />
           <button type="submit" disabled={loading}>
+            {loading && <span className="btn-spinner" />}
             {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
+        <WakeBanner show={waking} />
         <p className="switch-link">
           New here? <Link to="/register">Create an account</Link>
         </p>
